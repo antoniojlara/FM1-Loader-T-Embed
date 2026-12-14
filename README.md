@@ -82,6 +82,37 @@ Al arrancar, el splash muestra `v1.7`; así puedes confirmar que se ha flasheado
 - No se ha portado el catálogo online, el servidor web ni el diagnóstico de red del proyecto original; este port es intencionadamente offline.
 - Proyecto comunitario, sin relación con el fabricante del FM-1 ni con LilyGo. Úsalo bajo tu responsabilidad y conserva siempre un backup.
 
+### Antes de flashear: haz una copia de seguridad
+
+El FM1 Loader ya guarda un backup verificado antes de escribir, pero si el FM-1
+alguna vez no arranca, la recuperación se hace por el modo de descarga USB del chip.
+
+Para eso puedes usar M-Flasher (herramienta de terceros, gratuita y de código
+abierto, sin relación con M-VAVE ni con este proyecto):
+
+https://jvitkauskas.github.io/m-apps/flasher/
+
+Permite leer el flash completo del FM-1 y restaurarlo después.
+
+Flashear un dispositivo siempre implica cierto riesgo. Este firmware se ofrece
+tal cual, sin garantía (GPL-3.0). Úsalo bajo tu responsabilidad y conserva siempre
+una copia de tu flash original.
+
+### Before flashing: make a backup
+
+FM1 Loader already stores a verified backup before writing, but if the FM-1 ever
+fails to boot, recovery is done through the chip's USB download mode.
+
+For that you can use M-Flasher (third-party, free and open source, not affiliated
+with M-VAVE or with this project):
+
+https://jvitkauskas.github.io/m-apps/flasher/
+
+It can read the FM-1's full flash and restore it later.
+
+Flashing any device carries some risk. This firmware is provided as is, without
+warranty (GPL-3.0). Use at your own risk and always keep a copy of your original flash.
+
 ## Créditos y licencia
 
 Este proyecto parte de **[FM1 Flip](https://github.com/chrisdiana/fm1-flip)**, de chrisdiana y colaboradores, publicado bajo GPL-3.0. El núcleo de validación/escritura y el transporte USB se conservan del proyecto original; la interfaz, el port a T-Embed y los modos de restauración son nuevos. Ver `NOTICE` para el detalle.
