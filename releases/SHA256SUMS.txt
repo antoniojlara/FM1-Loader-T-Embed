@@ -1,0 +1,2 @@
+9f8a1bda5ed6d14f6af0e9fdd6431b208e7bc7a9b0a29a14bb6fca0b81461620  fm1-loader-tembed-v1.7-full.bin
+cd6ea9d5a22249fca63dda9fd9ea65b3eb97a8fe6778ce8e8376ddfc4e1e1c3c  fm1-loader-tembed-v1.7-app.bin

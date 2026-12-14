@@ -1,0 +1,107 @@
+FM1 Loader — T-Embed CC1101
+Copyright (C) 2026 Antonio (@Antoniojlara / @toniolg81, GitHub: antoniojlara)
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full license text is in LICENSE.txt.
+
+--------------------------------------------------------------------------
+UPSTREAM PROJECT
+--------------------------------------------------------------------------
+
+FM1 Loader is a port of FM1 Flip:
+
+    FM1 Flip
+    https://github.com/chrisdiana/fm1-flip
+    Copyright (C) the FM1 Flip authors and contributors
+    Licensed under GNU GPL v3
+
+The corresponding source of this modified version is published in this
+repository, as required by GPL-3.0.
+
+--------------------------------------------------------------------------
+FILES KEPT FROM FM1 FLIP (unchanged)
+--------------------------------------------------------------------------
+
+  src/core/midi.cpp
+  src/core/package.cpp
+  src/transport/crash_record.cpp
+  src/transport/crash_record.h
+  src/transport/jl.cpp
+  src/transport/jl.h
+  src/transport/mflr_loader.h
+  src/transport/uboot_host.cpp
+  src/transport/uboot_host.h
+  src/transport/usb_bus.cpp
+  src/transport/usb_bus.h
+  src/transport/usbkey.cpp
+  src/transport/usbkey.h
+  include/fm1/confirmation.hpp
+  include/fm1/midi.hpp
+  include/fm1/package.hpp
+
+These files implement the FM-1 package validation, flash writing helpers and
+the JL/Uboot/USB host transport. They are unchanged from the upstream project.
+
+--------------------------------------------------------------------------
+FILES DERIVED AND MODIFIED FROM FM1 FLIP
+--------------------------------------------------------------------------
+
+  src/core/writer.cpp
+      Kept the verified write engine; added restoreDirect() for the fast
+      restore path and enlarged the CRC buffers.
+
+  include/fm1/writer.hpp
+      Added the restoreDirect() declaration.
+
+  src/transport/device_transport.cpp
+      Rewritten for this device: SD-only workflow, verified backup metadata,
+      worker commands for backup/install/restore/delete, no Wi-Fi/web code.
+
+  include/device/transport.h
+      Adapted public API (restore with optional safety copy).
+
+  src/device/app.cpp
+      New UI for the T-Embed display, encoder and buttons. Replaces the
+      original presentation/catalogue/web interface.
+
+--------------------------------------------------------------------------
+NEW FILES IN THIS PORT
+--------------------------------------------------------------------------
+
+  src/board.cpp
+  src/wraps.cpp
+  include/device/board.h
+  README.md
+  NOTICE
+  .gitignore
+
+--------------------------------------------------------------------------
+REMOVED FROM THE UPSTREAM TREE
+--------------------------------------------------------------------------
+
+The catalogue, web server, Wi-Fi/network diagnostics, gallery, trust store and
+related headers were intentionally removed. This port is offline and only uses
+the microSD card and the FM-1 USB connection.
+
+--------------------------------------------------------------------------
+THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------
+
+  TFT_eSPI (MIT license) — lib/TFT_eSPI, with a T-Embed specific User_Setup.h.
+  XPowersLib (MIT license) — lib/XPowersLib, PMU BQ25896 support.
+  ArduinoJson 7.2.1 (MIT license) — fetched by PlatformIO (lib_deps).
+  ESP-IDF / Arduino core / pioarduino platform — build framework, under their
+  respective licenses.
+
+The license texts of the vendored libraries are kept in their own folders.
+Examples, documentation and datasheets not needed to build this firmware were
+left out of the vendored copies to keep the repository small; the complete
+upstream sources remain available from each library's project.

@@ -1,0 +1,19 @@
+# PlatformIO / ESP-IDF build output
+.pio/
+managed_components/
+sdkconfig.old
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
