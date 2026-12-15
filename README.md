@@ -81,6 +81,14 @@ Al arrancar, el splash muestra `v1.7`; así puedes confirmar que se ha flasheado
 - El modo `RESTORE FAST` no crea copia de seguridad: si restauras el backup equivocado no hay deshacer en la SD.
 - No se ha portado el catálogo online, el servidor web ni el diagnóstico de red del proyecto original; este port es intencionadamente offline.
 - Proyecto comunitario, sin relación con el fabricante del FM-1 ni con LilyGo. Úsalo bajo tu responsabilidad y conserva siempre un backup.
+  ## 🎥 Demo
+
+<div align="center">
+  <a href="http://www.youtube.com/watch?v=OV1eiRygnL4" target="_blank">
+    <img src="https://img.youtube.com/vi/OV1eiRygnL4/hqdefault.jpg" alt="FM1 Loader en LilyGo T-Embed CC1101" width="300" />
+  </a>
+</div>
+
 
 ### Antes de flashear: haz una copia de seguridad
 
